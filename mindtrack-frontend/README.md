@@ -17,7 +17,7 @@ Este projeto traz a interface de registro de bem-estar, histórico de desempenho
 
 ---
 
-## 📁 Estrutura principal
+## Estrutura principal
 
 ```
 src/
@@ -30,7 +30,7 @@ src/
 
 ---
 
-## 🚀 Pré-requisitos
+## Pré-requisitos
 
 - Node.js 18+ instalado
 - Expo CLI (opcional): `npm install -g expo`
@@ -38,7 +38,7 @@ src/
 
 ---
 
-## 🛠️ Instalação
+##  Instalação
 
 Abra o terminal na pasta:
 
@@ -49,7 +49,7 @@ npm install
 
 ---
 
-## 🔧 Configuração do backend
+## Configuração do backend
 
 Ajuste a URL do backend em `app.json` dentro de `expo.extra.apiUrl`.
 
@@ -61,7 +61,7 @@ Use uma das opções abaixo:
 
 ---
 
-## ▶️ Como executar
+## Como executar
 
 ```bash
 npm start
@@ -75,7 +75,7 @@ Depois, escolha uma opção:
 
 ---
 
-## 🌐 Rodando na web
+##  Rodando na web
 
 Para usar o modo web, o backend deve estar rodando.
 
@@ -87,7 +87,7 @@ O app abre em uma janela com estilo mobile e o Metro faz proxy das chamadas para
 
 ---
 
-## 📌 Componentes principais
+## Componentes principais
 
 - `TelaLogin.js` — login de usuário
 - `TelaCadastro.js` — cadastro de conta
@@ -98,29 +98,10 @@ O app abre em uma janela com estilo mobile e o Metro faz proxy das chamadas para
 
 ---
 
-## 🧩 Principais conceitos aplicados
+##  Principais conceitos aplicados
 
 - **SRP**: responsabilidades separadas entre serviços, telas e utilitários
 - **DRY**: hooks reutilizáveis como `useRegistroSubmit`
 - **DIP**: implementação de API centralizada em `src/infrastructure/api/client.js`
 - **Organização modular**: cada camada tem papel definido no fluxo da aplicação
 
----
-
-## ✅ Observações finais
-
-- O projeto é privado ao Expo (`private: true` no `package.json`)
-- Garanta que o backend do MindTrack esteja disponível em `porta 3000`
-- Para testar no celular físico, use o QR Code do Expo e a mesma rede Wi-Fi
-
----
-
-## 📚 Recursos úteis
-
-- `package.json` — dependências e scripts Expo
-- `app.json` — configuração do app e variáveis extras
-- `src/shared/constants/apiConfig.js` — endpoints usados pelo frontend
-
----
-
-Se quiser, posso também criar um arquivo `README` na raiz do workspace e inicializar o repositório Git para você. Boa sorte com o MindTrack!
