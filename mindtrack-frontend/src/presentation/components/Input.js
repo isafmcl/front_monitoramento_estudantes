@@ -14,13 +14,18 @@ export function Input({
   capitalizacao = 'sentences',
   erro = null,
   multiline = false,
-  icone = null,
+  dicaAcessibilidade = null,
 }) {
   const [focado, setFocado] = useState(false);
+  const idCampo = label ? label.toLowerCase().replace(/\s+/g, '-') : undefined;
 
   return (
     <View style={estilos.container}>
-      {label ? <Text style={estilos.label}>{label}</Text> : null}
+      {label ? (
+        <Text style={estilos.label} nativeID={idCampo}>
+          {label}
+        </Text>
+      ) : null}
       <View
         style={[
           estilos.wrapper,
@@ -28,7 +33,6 @@ export function Input({
           erro && estilos.wrapperErro,
         ]}
       >
-        {icone ? <Text style={estilos.icone}>{icone}</Text> : null}
         <TextInput
           style={[
             estilos.input,
@@ -46,9 +50,19 @@ export function Input({
           multiline={multiline}
           onFocus={() => setFocado(true)}
           onBlur={() => setFocado(false)}
+          accessibilityLabel={label}
+          accessibilityHint={dicaAcessibilidade ?? undefined}
+          aria-label={label}
+          aria-invalid={erro ? true : undefined}
+          aria-describedby={erro ? `${idCampo}-erro` : idCampo}
+          nativeID={idCampo}
         />
       </View>
-      {erro ? <Text style={estilos.erro}>{erro}</Text> : null}
+      {erro ? (
+        <Text style={estilos.erro} nativeID={`${idCampo}-erro`} accessibilityRole="alert">
+          {erro}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -62,35 +76,29 @@ const estilos = StyleSheet.create({
     fontWeight: '700',
     color: Colors.text,
     marginBottom: Spacing.sm,
-    letterSpacing: 0.2,
   },
   wrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
     minHeight: 52,
     paddingHorizontal: Spacing.md,
-    backgroundColor: Colors.surfaceMuted,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.md,
     borderWidth: 1.5,
     borderColor: Colors.border,
   },
   wrapperFocado: {
     borderColor: Colors.borderFocus,
-    backgroundColor: Colors.surface,
+    ...(Platform.OS === 'web' ? { boxShadow: `0 0 0 3px ${Colors.focusRing}` } : {}),
   },
   wrapperErro: {
     borderColor: Colors.danger,
     backgroundColor: Colors.dangerSoft,
-  },
-  icone: {
-    fontSize: 18,
-    marginRight: Spacing.sm,
   },
   input: {
     flex: 1,
     color: Colors.text,
     fontSize: FontSize.md,
     paddingVertical: Spacing.sm,
+    minHeight: 48,
   },
   inputMultilinha: {
     minHeight: 96,

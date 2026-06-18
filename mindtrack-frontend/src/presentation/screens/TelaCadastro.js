@@ -6,7 +6,7 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 
 import { useAuth } from '../../application/context/AuthContext';
 import { mostrarAlerta } from '../../shared/utils/alert';
-import { Colors, FontSize, Shadow, Spacing } from '../../shared/theme';
+import { Colors, FontSize, Gradients, Shadow, Spacing } from '../../shared/theme';
 import { Botao } from '../components/Botao';
 import { CardSuperficie } from '../components/CardSuperficie';
 import { Input } from '../components/Input';
@@ -48,10 +48,8 @@ export function TelaCadastro({ navigation }) {
   }
 
   return (
-    <LinearGradient
-      colors={[Colors.accentSoft, Colors.backgroundAlt, Colors.primarySoft]}
-      style={estilos.fundo}
-    >
+    <LinearGradient colors={Gradients.suave} style={estilos.fundo}>
+      <View style={estilos.decor} />
       <ScrollView
         contentContainerStyle={estilos.scroll}
         keyboardShouldPersistTaps="handled"
@@ -59,17 +57,19 @@ export function TelaCadastro({ navigation }) {
       >
         <View style={estilos.topo}>
           <MarcaMindTrack compacto />
-          <Text style={estilos.boasVindas}>Comece sua jornada de autocuidado ✨</Text>
+          <Text style={estilos.boasVindas}>Crie sua conta para começar o acompanhamento</Text>
         </View>
 
         <CardSuperficie style={estilos.formulario}>
-          <Text style={estilos.formTitulo}>Criar conta</Text>
-          <Text style={estilos.formSub}>Leva menos de 1 minuto</Text>
+          <View style={estilos.formLinha} />
+          <Text style={estilos.formTitulo} accessibilityRole="header">
+            Criar conta
+          </Text>
+          <Text style={estilos.formSub}>Preencha os dados abaixo</Text>
 
-          <Input label="Nome completo" icone="👤" valor={nome} aoMudar={setNome} placeholder="Como podemos te chamar?" />
+          <Input label="Nome completo" valor={nome} aoMudar={setNome} placeholder="Como podemos te chamar?" />
           <Input
             label="Email"
-            icone="✉️"
             valor={email}
             aoMudar={setEmail}
             placeholder="seu@email.com"
@@ -79,7 +79,6 @@ export function TelaCadastro({ navigation }) {
           />
           <Input
             label="Senha"
-            icone="🔒"
             valor={senha}
             aoMudar={setSenha}
             placeholder="Mínimo 6 caracteres"
@@ -88,17 +87,26 @@ export function TelaCadastro({ navigation }) {
           />
           <Input
             label="Confirmar senha"
-            icone="🔒"
             valor={confirmacao}
             aoMudar={setConfirmacao}
+            placeholder="Repita a senha"
             secreto
             capitalizacao="none"
           />
 
-          <Botao titulo="Criar minha conta" onPress={handleCadastrar} carregando={carregando} />
+          <Botao
+            titulo="Criar conta"
+            onPress={handleCadastrar}
+            carregando={carregando}
+            acessibilidadeLabel="Criar minha conta"
+          />
         </CardSuperficie>
 
-        <TouchableOpacity onPress={() => navigation.goBack()} style={estilos.linkContainer}>
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          style={estilos.linkContainer}
+          accessibilityRole="link"
+        >
           <Text style={estilos.link}>
             Já tem conta? <Text style={estilos.linkBold}>Entrar</Text>
           </Text>
@@ -110,23 +118,34 @@ export function TelaCadastro({ navigation }) {
 
 const estilos = StyleSheet.create({
   fundo: { flex: 1 },
+  decor: {
+    position: 'absolute',
+    top: 40,
+    right: -50,
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+  },
   scroll: {
     flexGrow: 1,
     padding: Spacing.lg,
     paddingTop: Spacing.xl,
     paddingBottom: Spacing.xxl,
   },
-  topo: {
-    marginBottom: Spacing.lg,
-    gap: Spacing.sm,
-  },
+  topo: { marginBottom: Spacing.lg, gap: Spacing.sm },
   boasVindas: {
     fontSize: FontSize.md,
     color: Colors.textMuted,
-    fontWeight: '500',
+    lineHeight: 22,
   },
-  formulario: {
-    ...Shadow.lg,
+  formulario: { ...Shadow.lg, borderColor: '#E0E7FF' },
+  formLinha: {
+    width: 48,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.primary,
+    marginBottom: Spacing.md,
   },
   formTitulo: {
     fontSize: FontSize.xl,
@@ -138,8 +157,15 @@ const estilos = StyleSheet.create({
     fontSize: FontSize.sm,
     color: Colors.textMuted,
     marginBottom: Spacing.lg,
+    lineHeight: 20,
   },
-  linkContainer: { alignItems: 'center', marginTop: Spacing.lg, padding: Spacing.md },
+  linkContainer: {
+    alignItems: 'center',
+    marginTop: Spacing.lg,
+    padding: Spacing.md,
+    minHeight: 44,
+    justifyContent: 'center',
+  },
   link: { fontSize: FontSize.sm, color: Colors.textMuted },
   linkBold: { color: Colors.primary, fontWeight: '700' },
 });

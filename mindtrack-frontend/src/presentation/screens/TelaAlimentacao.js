@@ -12,16 +12,16 @@ import { Botao } from '../components/Botao';
 import { ContainerTela } from '../components/ContainerTela';
 import { OpcaoCard } from '../components/OpcaoCard';
 
-const ICONES = {
-  [QualidadeAlimentacao.RUIM]: '🍔',
-  [QualidadeAlimentacao.REGULAR]: '🥗',
-  [QualidadeAlimentacao.OTIMA]: '🍎',
+const DESCRICOES = {
+  [QualidadeAlimentacao.RUIM]: 'Ultraprocessados ou refeições puladas',
+  [QualidadeAlimentacao.REGULAR]: 'Algumas refeições equilibradas',
+  [QualidadeAlimentacao.OTIMA]: 'Alimentação variada e equilibrada',
 };
 
-const DESCRICOES = {
-  [QualidadeAlimentacao.RUIM]: 'Ultraprocessados, pulei refeições',
-  [QualidadeAlimentacao.REGULAR]: 'Algumas refeições equilibradas',
-  [QualidadeAlimentacao.OTIMA]: 'Variada, equilibrada, hidratada',
+const INDICADORES = {
+  [QualidadeAlimentacao.RUIM]: '1',
+  [QualidadeAlimentacao.REGULAR]: '2',
+  [QualidadeAlimentacao.OTIMA]: '3',
 };
 
 export function TelaAlimentacao({ navigation }) {
@@ -41,19 +41,21 @@ export function TelaAlimentacao({ navigation }) {
       {Object.values(QualidadeAlimentacao).map((q) => (
         <OpcaoCard
           key={q}
-          icone={ICONES[q]}
+          indicador={INDICADORES[q]}
           titulo={RotuloAlimentacao[q]}
           descricao={DESCRICOES[q]}
           selecionado={qualidade === q}
           onPress={() => setQualidade(q)}
+          acessibilidadeLabel={`${RotuloAlimentacao[q]}. ${DESCRICOES[q]}`}
         />
       ))}
 
       <Botao
-        titulo="Registrar alimentação"
+        titulo="Salvar registro de alimentação"
         carregando={salvando}
         desabilitado={!qualidade}
         onPress={() => submeter({ qualidade })}
+        acessibilidadeLabel="Salvar registro de alimentação"
       />
     </ContainerTela>
   );

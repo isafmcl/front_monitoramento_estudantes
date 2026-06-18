@@ -24,22 +24,20 @@ export function MobileWebShell({ children }) {
   );
 
   return (
-    <LinearGradient
-      colors={['#E0E7FF', '#F0F9FF', '#EDE9FE']}
-      style={estilos.pagina}
-    >
+    <LinearGradient colors={['#E0E7FF', '#F8FAFC', '#ECFEFF']} style={estilos.pagina}>
       <View
         style={[
           estilos.telefone,
           { width: larguraTelefone, height: alturaTelefone },
         ]}
+        accessibilityLabel="Aplicativo MindTrack em visualização mobile"
       >
         <View style={estilos.barraStatus}>
           <View style={estilos.notch} />
         </View>
         <View style={estilos.conteudo}>{children}</View>
       </View>
-      <Text style={estilos.rodape}>MindTrack · Cuide do seu bem-estar</Text>
+      <Text style={estilos.rodape}>MindTrack — Acompanhe seu bem-estar</Text>
     </LinearGradient>
   );
 }
@@ -58,15 +56,17 @@ const estilos = StyleSheet.create({
     borderRadius: MOBILE_FRAME.borderRadius,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: '#C7D2FE',
     ...Shadow.lg,
   },
   barraStatus: {
     height: 32,
-    backgroundColor: Colors.backgroundAlt,
+    backgroundColor: Colors.surface,
     alignItems: 'center',
     justifyContent: 'flex-end',
     paddingBottom: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
   },
   notch: {
     width: 88,

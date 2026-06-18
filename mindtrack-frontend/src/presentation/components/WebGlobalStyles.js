@@ -13,17 +13,28 @@ const CSS = `
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
-    background: linear-gradient(135deg, #E0E7FF 0%, #F0F9FF 50%, #EDE9FE 100%);
+    background: linear-gradient(135deg, #E0E7FF 0%, #F8FAFC 50%, #ECFEFF 100%);
   }
   #root {
     display: flex;
     flex-direction: column;
   }
-  input, textarea {
-    outline: none;
+  input, textarea, button, [role="button"] {
+    font-family: inherit;
+  }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid #4F46E5;
+    outline-offset: 2px;
   }
   * {
     box-sizing: border-box;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 `;
 

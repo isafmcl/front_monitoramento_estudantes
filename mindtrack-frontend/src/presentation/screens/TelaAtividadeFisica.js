@@ -12,18 +12,18 @@ import { Botao } from '../components/Botao';
 import { ContainerTela } from '../components/ContainerTela';
 import { OpcaoCard } from '../components/OpcaoCard';
 
-const ICONES = {
-  [NivelAtividadeFisica.NULA]: '🛋️',
-  [NivelAtividadeFisica.LEVE]: '🚶',
-  [NivelAtividadeFisica.MODERADA]: '🏃',
-  [NivelAtividadeFisica.PESADA]: '🏋️',
+const DESCRICOES = {
+  [NivelAtividadeFisica.NULA]: 'Nenhum exercício ou movimento significativo',
+  [NivelAtividadeFisica.LEVE]: 'Caminhada, alongamento ou atividade leve',
+  [NivelAtividadeFisica.MODERADA]: 'Entre 30 e 60 minutos de atividade',
+  [NivelAtividadeFisica.PESADA]: 'Treino intenso ou prática esportiva',
 };
 
-const DESCRICOES = {
-  [NivelAtividadeFisica.NULA]: 'Dia sem exercícios',
-  [NivelAtividadeFisica.LEVE]: 'Caminhada, alongamento',
-  [NivelAtividadeFisica.MODERADA]: '30-60 min de atividade',
-  [NivelAtividadeFisica.PESADA]: 'Treino intenso, esporte',
+const INDICADORES = {
+  [NivelAtividadeFisica.NULA]: '0',
+  [NivelAtividadeFisica.LEVE]: '1',
+  [NivelAtividadeFisica.MODERADA]: '2',
+  [NivelAtividadeFisica.PESADA]: '3',
 };
 
 export function TelaAtividadeFisica({ navigation }) {
@@ -37,25 +37,27 @@ export function TelaAtividadeFisica({ navigation }) {
   return (
     <ContainerTela
       titulo="Atividade física"
-      subtitulo="Como foi seu movimento hoje?"
+      subtitulo="Quanto você se movimentou hoje?"
       hero
     >
       {Object.values(NivelAtividadeFisica).map((n) => (
         <OpcaoCard
           key={n}
-          icone={ICONES[n]}
+          indicador={INDICADORES[n]}
           titulo={RotuloAtividadeFisica[n]}
           descricao={DESCRICOES[n]}
           selecionado={nivel === n}
           onPress={() => setNivel(n)}
+          acessibilidadeLabel={`${RotuloAtividadeFisica[n]}. ${DESCRICOES[n]}`}
         />
       ))}
 
       <Botao
-        titulo="Registrar atividade física"
+        titulo="Salvar registro de exercício"
         carregando={salvando}
         desabilitado={!nivel}
         onPress={() => submeter({ nivel })}
+        acessibilidadeLabel="Salvar registro de atividade física"
       />
     </ContainerTela>
   );

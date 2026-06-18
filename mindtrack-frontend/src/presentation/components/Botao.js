@@ -1,7 +1,8 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { BorderRadius, Colors, FontSize, Shadow, Spacing } from '../../shared/theme';
+import { BorderRadius, Colors, FontSize, Gradients, Shadow, Spacing } from '../../shared/theme';
 
 export function Botao({
   titulo,
@@ -9,65 +10,93 @@ export function Botao({
   carregando = false,
   desabilitado = false,
   variante = 'primario',
+  acessibilidadeLabel = null,
+  acessibilidadeDica = null,
 }) {
   const desativado = desabilitado || carregando;
+  const primario = variante === 'primario';
+
+  const conteudo = carregando ? (
+    <ActivityIndicator color={primario ? Colors.textInverse : Colors.primary} />
+  ) : (
+    <Text
+      style={[
+        estilos.texto,
+        variante === 'secundario' && estilos.textoSecundario,
+        variante === 'ghost' && estilos.textoGhost,
+      ]}
+    >
+      {titulo}
+    </Text>
+  );
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={acessibilidadeLabel || titulo}
+      accessibilityHint={acessibilidadeDica ?? undefined}
       accessibilityState={{ disabled: desativado, busy: carregando }}
       onPress={onPress}
       disabled={desativado}
       style={({ pressed }) => [
-        estilos.botao,
-        variante === 'secundario' && estilos.secundario,
-        variante === 'ghost' && estilos.ghost,
-        variante === 'primario' && !desativado && Shadow.sm,
+        estilos.wrapper,
+        variante === 'ghost' && estilos.ghostWrap,
         desativado && estilos.desabilitado,
         pressed && !desativado && estilos.pressionado,
         Platform.OS === 'web' && !desativado && estilos.botaoWeb,
       ]}
     >
-      {carregando ? (
-        <ActivityIndicator
-          color={
-            variante === 'primario' ? Colors.textInverse : Colors.primary
-          }
-        />
+      {primario && !desativado ? (
+        <LinearGradient
+          colors={Gradients.botao}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[estilos.botao, Shadow.sm]}
+        >
+          {conteudo}
+        </LinearGradient>
       ) : (
-        <Text
+        <View
           style={[
-            estilos.texto,
-            variante === 'secundario' && estilos.textoSecundario,
-            variante === 'ghost' && estilos.textoGhost,
+            estilos.botao,
+            variante === 'secundario' && estilos.secundario,
+            variante === 'ghost' && estilos.ghost,
           ]}
         >
-          {titulo}
-        </Text>
+          {conteudo}
+        </View>
       )}
     </Pressable>
   );
 }
 
 const estilos = StyleSheet.create({
+  wrapper: {
+    borderRadius: BorderRadius.pill,
+    overflow: 'hidden',
+  },
+  ghostWrap: {
+    overflow: 'visible',
+  },
   botao: {
     height: 54,
-    backgroundColor: Colors.primary,
     borderRadius: BorderRadius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.xl,
+    backgroundColor: Colors.primary,
   },
   secundario: {
     backgroundColor: Colors.primarySoft,
-    borderWidth: 0,
+    borderWidth: 1.5,
+    borderColor: '#C7D2FE',
   },
   ghost: {
     backgroundColor: 'transparent',
     height: 48,
   },
   pressionado: {
-    opacity: 0.88,
+    opacity: 0.9,
     transform: [{ scale: 0.98 }],
   },
   desabilitado: {

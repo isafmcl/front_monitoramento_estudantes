@@ -5,6 +5,10 @@ import { api, extrairMensagemErro } from '../../infrastructure/api/client';
 import { ENDPOINTS } from '../../shared/constants';
 
 export const alertaService = {
+  async listarAlertas(apenasNaoLidos = false) {
+    return alertaService.listar({ apenasNaoLidos });
+  },
+
   async listar({ apenasNaoLidos = false } = {}) {
     try {
       const { data } = await api.get(ENDPOINTS.ALERTAS.LISTAR, {
@@ -14,6 +18,10 @@ export const alertaService = {
     } catch (error) {
       throw new Error(extrairMensagemErro(error, 'Falha ao listar alertas.'));
     }
+  },
+
+  async marcarLido(id) {
+    return alertaService.marcarComoLido(id);
   },
 
   async marcarComoLido(id) {

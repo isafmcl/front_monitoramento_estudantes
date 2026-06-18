@@ -12,18 +12,18 @@ import { Botao } from '../components/Botao';
 import { ContainerTela } from '../components/ContainerTela';
 import { OpcaoCard } from '../components/OpcaoCard';
 
-const ICONES = {
-  [QualidadeInteracaoSocial.NULA]: '🤐',
-  [QualidadeInteracaoSocial.RUIM]: '😞',
-  [QualidadeInteracaoSocial.NEUTRA]: '😐',
-  [QualidadeInteracaoSocial.BOA]: '🤝',
+const DESCRICOES = {
+  [QualidadeInteracaoSocial.NULA]: 'Não interagi com outras pessoas',
+  [QualidadeInteracaoSocial.RUIM]: 'Conflitos ou interações desconfortáveis',
+  [QualidadeInteracaoSocial.NEUTRA]: 'Conversas superficiais ou pouco significativas',
+  [QualidadeInteracaoSocial.BOA]: 'Conversas significativas ou apoio de pessoas próximas',
 };
 
-const DESCRICOES = {
-  [QualidadeInteracaoSocial.NULA]: 'Não interagi com ninguém',
-  [QualidadeInteracaoSocial.RUIM]: 'Conflitos, desconforto',
-  [QualidadeInteracaoSocial.NEUTRA]: 'Interações superficiais',
-  [QualidadeInteracaoSocial.BOA]: 'Conversa significativa, amigos próximos',
+const INDICADORES = {
+  [QualidadeInteracaoSocial.NULA]: '0',
+  [QualidadeInteracaoSocial.RUIM]: '1',
+  [QualidadeInteracaoSocial.NEUTRA]: '2',
+  [QualidadeInteracaoSocial.BOA]: '3',
 };
 
 export function TelaInteracaoSocial({ navigation }) {
@@ -39,25 +39,27 @@ export function TelaInteracaoSocial({ navigation }) {
   return (
     <ContainerTela
       titulo="Interações sociais"
-      subtitulo="Como foram seus contatos hoje?"
+      subtitulo="Como foram seus contatos com outras pessoas hoje?"
       hero
     >
       {Object.values(QualidadeInteracaoSocial).map((q) => (
         <OpcaoCard
           key={q}
-          icone={ICONES[q]}
+          indicador={INDICADORES[q]}
           titulo={RotuloInteracaoSocial[q]}
           descricao={DESCRICOES[q]}
           selecionado={qualidade === q}
           onPress={() => setQualidade(q)}
+          acessibilidadeLabel={`${RotuloInteracaoSocial[q]}. ${DESCRICOES[q]}`}
         />
       ))}
 
       <Botao
-        titulo="Registrar interação"
+        titulo="Salvar registro social"
         carregando={salvando}
         desabilitado={!qualidade}
         onPress={() => submeter({ qualidade, teveInteracao })}
+        acessibilidadeLabel="Salvar registro de interação social"
       />
     </ContainerTela>
   );

@@ -6,7 +6,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { useAuth } from '../../application/context/AuthContext';
 import { mostrarAlerta } from '../../shared/utils/alert';
-import { Colors, FontSize, Shadow, Spacing } from '../../shared/theme';
+import { Colors, FontSize, Gradients, Shadow, Spacing } from '../../shared/theme';
 import { Botao } from '../components/Botao';
 import { CardSuperficie } from '../components/CardSuperficie';
 import { Input } from '../components/Input';
@@ -34,53 +34,56 @@ export function TelaLogin({ navigation }) {
   }
 
   return (
-    <LinearGradient
-      colors={[Colors.primarySoft, Colors.backgroundAlt, Colors.accentSoft]}
-      style={estilos.fundo}
-    >
+    <LinearGradient colors={Gradients.suave} style={estilos.fundo}>
+      <View style={estilos.decor1} />
+      <View style={estilos.decor2} />
       <View style={estilos.container}>
         <View style={estilos.topo}>
           <MarcaMindTrack />
-          <Text style={estilos.boasVindas}>Que bom ter você de volta 💜</Text>
+          <Text style={estilos.boasVindas}>Entre para acompanhar seu bem-estar</Text>
         </View>
 
         <CardSuperficie style={estilos.formulario}>
-          <Text style={estilos.formTitulo}>Entrar na conta</Text>
-          <Text style={estilos.formSub}>Acompanhe seu bem-estar diário</Text>
+          <View style={estilos.formLinha} />
+          <Text style={estilos.formTitulo} accessibilityRole="header">
+            Entrar na conta
+          </Text>
+          <Text style={estilos.formSub}>Use o email e a senha cadastrados</Text>
 
           <Input
             label="Email"
-            icone="✉️"
             valor={email}
             aoMudar={setEmail}
             placeholder="seu@email.com"
             tipoTeclado="email-address"
             autoComplete="email"
             capitalizacao="none"
+            dicaAcessibilidade="Digite seu endereço de email"
           />
           <Input
             label="Senha"
-            icone="🔒"
             valor={senha}
             aoMudar={setSenha}
-            placeholder="••••••••"
+            placeholder="Sua senha"
             secreto
             autoComplete="password"
             capitalizacao="none"
+            dicaAcessibilidade="Digite sua senha de acesso"
           />
 
           <View style={estilos.botoes}>
-            <Botao titulo="Entrar" onPress={handleEntrar} carregando={carregando} />
+            <Botao titulo="Entrar" onPress={handleEntrar} carregando={carregando} acessibilidadeLabel="Entrar na conta" />
           </View>
         </CardSuperficie>
 
         <TouchableOpacity
           accessibilityRole="link"
+          accessibilityLabel="Criar uma nova conta"
           onPress={() => navigation.navigate('Cadastro')}
           style={estilos.linkContainer}
         >
           <Text style={estilos.link}>
-            Ainda não tem conta? <Text style={estilos.linkBold}>Cadastre-se grátis</Text>
+            Ainda não tem conta? <Text style={estilos.linkBold}>Cadastre-se</Text>
           </Text>
         </TouchableOpacity>
       </View>
@@ -90,6 +93,24 @@ export function TelaLogin({ navigation }) {
 
 const estilos = StyleSheet.create({
   fundo: { flex: 1 },
+  decor1: {
+    position: 'absolute',
+    top: -60,
+    right: -40,
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: 'rgba(79, 70, 229, 0.08)',
+  },
+  decor2: {
+    position: 'absolute',
+    bottom: -80,
+    left: -60,
+    width: 240,
+    height: 240,
+    borderRadius: 120,
+    backgroundColor: 'rgba(6, 182, 212, 0.08)',
+  },
   container: {
     flex: 1,
     padding: Spacing.lg,
@@ -101,12 +122,20 @@ const estilos = StyleSheet.create({
     gap: Spacing.md,
   },
   boasVindas: {
-    fontSize: FontSize.lg,
+    fontSize: FontSize.md,
     color: Colors.textMuted,
-    fontWeight: '500',
+    lineHeight: 22,
   },
   formulario: {
     ...Shadow.lg,
+    borderColor: '#E0E7FF',
+  },
+  formLinha: {
+    width: 48,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.primary,
+    marginBottom: Spacing.md,
   },
   formTitulo: {
     fontSize: FontSize.xl,
@@ -118,12 +147,15 @@ const estilos = StyleSheet.create({
     fontSize: FontSize.sm,
     color: Colors.textMuted,
     marginBottom: Spacing.lg,
+    lineHeight: 20,
   },
   botoes: { marginTop: Spacing.sm },
   linkContainer: {
     alignItems: 'center',
     marginTop: Spacing.xl,
     padding: Spacing.md,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   link: {
     fontSize: FontSize.sm,

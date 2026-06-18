@@ -14,8 +14,9 @@ import { TelaAlimentacao } from '../screens/TelaAlimentacao';
 import { TelaAtividadeAcademica } from '../screens/TelaAtividadeAcademica';
 import { TelaAtividadeFisica } from '../screens/TelaAtividadeFisica';
 import { TelaCadastro } from '../screens/TelaCadastro';
-import { TelaHistorico } from '../screens/TelaHistorico';
-import { TelaHome } from '../screens/TelaHome';
+import { TelaAlertas } from '../screens/alertas/TelaAlertas';
+import { TelaHistorico } from '../screens/historico/TelaHistorico';
+import { TelaHome } from '../screens/home/TelaHome';
 import { TelaHumor } from '../screens/TelaHumor';
 import { TelaInteracaoSocial } from '../screens/TelaInteracaoSocial';
 import { TelaLogin } from '../screens/TelaLogin';
@@ -85,6 +86,11 @@ function StackPrivado() {
         name="Historico"
         component={envolverTela(TelaHistorico)}
         options={{ title: 'Histórico' }}
+      />
+      <Stack.Screen
+        name="Alertas"
+        component={envolverTela(TelaAlertas)}
+        options={{ title: 'Notificações' }}
       />
     </Stack.Navigator>
   );

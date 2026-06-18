@@ -44,20 +44,23 @@ export function TelaAtividadeAcademica({ navigation }) {
         label="O que estudou?"
         valor={descricao}
         aoMudar={setDescricao}
-        placeholder="Ex: TCC, Cálculo III, BD"
+        placeholder="Ex: TCC, Cálculo III, Banco de Dados"
+        dicaAcessibilidade="Descreva a matéria ou atividade acadêmica"
       />
       <Input
-        label="Tempo (em minutos)"
+        label="Tempo dedicado (minutos)"
         valor={minutos}
         aoMudar={setMinutos}
         placeholder="Ex: 120"
         tipoTeclado="numeric"
+        dicaAcessibilidade="Informe o tempo em minutos, maior que zero"
       />
       <Botao
-        titulo="Registrar atividade"
+        titulo="Salvar registro de estudos"
         carregando={salvando}
         desabilitado={!valido}
         onPress={handleRegistrar}
+        acessibilidadeLabel="Salvar registro de atividade acadêmica"
       />
     </ContainerTela>
   );
